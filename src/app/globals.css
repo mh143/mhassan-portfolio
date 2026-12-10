@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (OBSIDIAN) ---------- */
+@theme {
+  --color-bg: #090a0d;
+  --color-bg2: #111318;
+  --color-card: #17191f;
+  --color-accent: #ff7138;
+  --color-accent2: #ff9b65;
+  --color-ink: #f5f3ef;
+  --color-mute: #92949b;
+  --color-line: rgb(255 255 255 / 0.1);
+
+  --font-sans: "Sora Variable", "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    color-scheme: dark;
+    scroll-padding-top: 90px;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
+/* ---------- Reusable utilities ---------- */
+@utility wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: max(5vw, 20px);
+}
+@utility section-pad {
+  padding-block: clamp(96px, 12vw, 180px);
+}
+@utility label-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+  &::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #5dfc9b;
+    box-shadow: 0 0 0 0 rgb(93 252 155 / 0.6);
+    animation: pulse-ring 2.2s infinite;
+  }
+}
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+/* Outlined headline words (stroke only, no fill) */
+@utility text-outline {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(245 243 239 / 0.6);
+  paint-order: stroke fill;
+  transition: color 0.6s var(--ease-expo), -webkit-text-stroke-color 0.6s var(--ease-expo);
+  &:hover {
+    color: var(--color-accent);
+    -webkit-text-stroke-color: var(--color-accent);
+  }
+}
+@utility text-outline-accent {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-accent);
+}
+@utility glass {
+  background: rgb(17 19 24 / 0.6);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--color-line);
+}
+
+/* Line mask used by the text reveal animations */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.mask-line > span {
+  display: block;
+  will-change: transform;
+}
+
+/* Animated hero grid */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  animation: grid-pan 24s linear infinite;
+}
+@keyframes grid-pan {
+  to {
+    background-position: 72px 72px;
+  }
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse-ring {
+  70% {
+    box-shadow: 0 0 0 12px rgb(93 252 155 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(93 252 155 / 0);
+  }
+}
+@keyframes scroll-drop {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* JS-driven reveal: hidden only once JS has booted (no-JS users see everything) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Blinking caret for the typed slogan */
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--color-accent);
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes emblem-breathe {
+  50% {
+    opacity: 0.45;
+    transform: scale(1.15);
+  }
+}
+
+/* Hero starting states, applied before React hydrates so the portrait never flashes then jumps */
+html.js:not(.mh-reduced) [data-hero] {
+  opacity: 0;
+}
+html.js:not(.mh-reduced) [data-photo] {
+  opacity: 0;
+}
+html.js:not(.mh-reduced) #top .mask-line > span {
+  transform: translateY(110%);
+}
+
+/* ---------- Resume: print / PDF ---------- */
+@page {
+  size: Letter;
+  margin: 0.45in 0 0.4in;
+}
+@page :first {
+  margin-top: 0;
+}
+@media print {
+  html {
+    color-scheme: light !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .resume-page .sheet {
+    background: #fff !important;
+  }
+  body * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  header:has(> nav),
+  footer,
+  #mobile-menu,
+  .grain,
+  [data-noprint],
+  button[aria-label="Back to top"],
+  [aria-hidden="true"].fixed {
+    display: none !important;
+  }
+  .resume-page {
+    padding: 0 !important;
+  }
+  .resume-page .sheet {
+    width: 100% !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .resume-page .sheet > div:last-child {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) !important;
+  }
+  .resume-page .side {
+    border-top: 0 !important;
+    border-left: 1px solid #e7e4dd !important;
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
+  .resume-page dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .resume-page dl > div {
+    border-top: 0 !important;
+    border-left: 1px solid #e7e4dd !important;
+  }
+  .resume-page dl > div:first-child {
+    border-left: 0 !important;
+  }
+  .resume-page .sheet-head {
+    padding-top: 30px !important;
+    padding-bottom: 22px !important;
+  }
+  .resume-page .rs-section {
+    margin-bottom: 22px !important;
+  }
+  .resume-page .job ul {
+    margin-top: 8px !important;
+  }
+  .resume-page .job li {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+  .resume-page .space-y-7 > * + * {
+    margin-top: 20px !important;
+  }
+  .resume-page .sheet > div:last-child > div,
+  .resume-page .side {
+    padding-top: 24px !important;
+    padding-bottom: 8px !important;
+  }
+  .job li,
+  .avoid-break,
+  .rs-section h2 {
+    break-inside: avoid;
+  }
+  .rs-section h2 {
+    break-after: avoid;
+  }
+  [data-rv],
+  [data-rs],
+  .sheet-head > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
