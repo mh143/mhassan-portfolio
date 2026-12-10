@@ -2,6 +2,26 @@
  * Central place for personal details and links.
  * Change these values (or the env vars in .env) — never hard-code contact info elsewhere.
  */
+/**
+ * The public address used for share images, canonical links and the sitemap.
+ * 1. NEXT_PUBLIC_SITE_URL if you set it (use this once you have your own domain).
+ * 2. On Vercel, the project's production address (e.g. mhassan-portfolio-nu.vercel.app), set by Vercel automatically.
+ * 3. On a Vercel preview build, that deployment's own address.
+ * 4. Otherwise localhost, for local development.
+ */
+function resolveSiteUrl() {
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL;
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const vercelDeploy = process.env.VERCEL_URL;
+  const isPreview = process.env.VERCEL_ENV === "preview";
+  const url =
+    fromEnv ||
+    (!isPreview && vercelProd ? `https://${vercelProd}` : "") ||
+    (vercelDeploy ? `https://${vercelDeploy}` : "") ||
+    "http://localhost:3000";
+  return url.replace(/\/$/, "");
+}
+
 export const site = {
   name: "M. Hassan",
   fullName: "Muhammad Hassan",
@@ -17,7 +37,7 @@ export const site = {
   github: process.env.NEXT_PUBLIC_GITHUB_URL || "",
   /** Put your PDF in /public with this exact name, or change the path. */
   resume: "/M-Hassan-Resume.pdf",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  url: resolveSiteUrl(),
   photo: "/images/m-hassan.webp",
   photoSmall: "/images/m-hassan-sm.webp",
   ogImage: "/images/og.jpg",
