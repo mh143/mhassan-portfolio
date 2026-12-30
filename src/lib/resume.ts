@@ -12,7 +12,7 @@ export const resume = {
 
   highlights: [
     { value: "3,000+", label: "Client environments supported" },
-    { value: "~20", label: "Team members led" },
+    { value: "~16", label: "Team members led" },
     { value: "40%", label: "Fewer deployment errors" },
     { value: "25%", label: "Faster page loads" },
   ],

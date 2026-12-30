@@ -81,7 +81,7 @@ export const projects: Project[] = [
 export const stats = [
   { value: 7, suffix: "+", label: "Years in technology and SaaS" },
   { value: 3000, suffix: "+", label: "Clients and users supported" },
-  { value: 20, suffix: "", label: "Team members led" },
+  { value: 16, suffix: "", label: "Team members led" },
   { value: 50, to: 80, suffix: "", label: "Daily support requests handled by the team" },
 ];
 
