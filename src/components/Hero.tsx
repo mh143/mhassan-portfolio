@@ -20,7 +20,7 @@ const lines = [
 
 const chips = [
   { value: "3,000+", label: "Clients supported" },
-  { value: "20", label: "Team members led" },
+  { value: "16", label: "Team members led" },
 ];
 
 export default function Hero() {

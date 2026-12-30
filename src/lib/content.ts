@@ -149,7 +149,7 @@ export const timeline = [
     current: true,
     body: "Working with a US-based SaaS technology company, contributing across technical support, software development, customer experience, and team leadership.",
     points: [
-      "Lead and mentor a team of approximately 20 members.",
+      "Lead and mentor a team of approximately 16 members.",
       "Support a platform serving thousands of clients and users.",
       "Manage complex technical escalations.",
       "Work with PHP, WordPress, JavaScript, APIs and integrations.",
